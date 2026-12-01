@@ -43,9 +43,8 @@ export const routes: Routes = [
         loadComponent: () => import('./features/coordinator/pages/login/login').then(component => component.CoordinatorLoginComponent),
       },
       {
-        path: '',
-        pathMatch: 'full',
-        redirectTo: 'teachers',
+        path: 'home',
+        loadComponent: () => import('./features/coordinator/pages/home/home').then(component => component.HomeComponent),
       },
       {
         path: 'rooms',
@@ -54,6 +53,10 @@ export const routes: Routes = [
       {
         path: 'teachers',
         loadComponent: () => import('./features/coordinator/pages/teachers-availability/teachers-availability').then(component => component.TeachersAvailabilityComponent),
+      },
+      {
+        path: 'teachers/:id/schedule',
+        loadComponent: () => import('./features/coordinator/pages/teacher-schedule/teacher-schedule').then(component => component.TeacherScheduleComponent),
       },
     ],
   },
